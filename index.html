@@ -1,0 +1,2408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Sudhir Jadhav — Senior .NET Developer specializing in ASP.NET Core, SQL Server, REST APIs, Azure, and Insurance Domain solutions." />
+    <meta name="keywords" content="Sudhir Jadhav, .NET Developer, ASP.NET Core, SQL Server, REST API, Azure, Insurance Domain, Enterprise Developer" />
+    <meta name="author" content="Sudhir Jadhav" />
+    <title>Sudhir Jadhav | Senior .NET Developer</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <style>
+            /* =========================================
+           CSS VARIABLES & ROOT
+        ========================================= */
+            :root {
+                --bg-deep: #080c12;
+                --bg-card: #0d1420;
+                --bg-surface: #111927;
+                --border: rgba(0,212,180,0.12);
+                --accent: #00d4b4;
+                --accent-dim: rgba(0,212,180,0.15);
+                --accent-glow: rgba(0,212,180,0.35);
+                --gold: #f5c842;
+                --text-primary: #e8edf5;
+                --text-muted: #7a8fa8;
+                --text-dim: #3e5068;
+                --font-display: 'Syne', sans-serif;
+                --font-body: 'Outfit', sans-serif;
+                --font-mono: 'DM Mono', monospace;
+                --radius: 12px;
+                --radius-lg: 20px;
+                --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
+            /* =========================================
+           RESET & BASE
+        ========================================= */
+            *, *::before, *::after {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            html {
+                scroll-behavior: smooth;
+                overflow-x: hidden;
+            }
+
+            body {
+                font-family: var(--font-body);
+                background-color: var(--bg-deep);
+                color: var(--text-primary);
+                overflow-x: hidden;
+                cursor: none;
+            }
+
+            ::selection {
+                background: var(--accent);
+                color: #000;
+            }
+
+            /* =========================================
+           CUSTOM CURSOR
+        ========================================= */
+            #cursor-dot {
+                width: 6px;
+                height: 6px;
+                background: var(--accent);
+                border-radius: 50%;
+                position: fixed;
+                top: 0;
+                left: 0;
+                pointer-events: none;
+                z-index: 9999;
+                transform: translate(-50%, -50%);
+                transition: transform 0.05s;
+            }
+
+            #cursor-ring {
+                width: 32px;
+                height: 32px;
+                border: 1.5px solid var(--accent);
+                border-radius: 50%;
+                position: fixed;
+                top: 0;
+                left: 0;
+                pointer-events: none;
+                z-index: 9998;
+                transform: translate(-50%, -50%);
+                transition: all 0.15s ease;
+                opacity: 0.6;
+            }
+
+                #cursor-ring.hovered {
+                    width: 48px;
+                    height: 48px;
+                    background: var(--accent-dim);
+                    opacity: 1;
+                }
+
+            /* =========================================
+           SCROLLBAR
+        ========================================= */
+            ::-webkit-scrollbar {
+                width: 4px;
+            }
+
+            ::-webkit-scrollbar-track {
+                background: var(--bg-deep);
+            }
+
+            ::-webkit-scrollbar-thumb {
+                background: var(--accent);
+                border-radius: 2px;
+            }
+
+            /* =========================================
+           CANVAS BACKGROUND
+        ========================================= */
+            #bg-canvas {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 0;
+                pointer-events: none;
+            }
+
+            /* =========================================
+           NAVBAR
+        ========================================= */
+            .navbar-custom {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                z-index: 1000;
+                padding: 1.1rem 0;
+                background: transparent;
+                transition: background var(--transition), backdrop-filter var(--transition), box-shadow var(--transition);
+            }
+
+                .navbar-custom.scrolled {
+                    background: rgba(8,12,18,0.88);
+                    backdrop-filter: blur(20px);
+                    box-shadow: 0 1px 0 var(--border);
+                }
+
+            .nav-brand {
+                font-family: var(--font-display);
+                font-weight: 800;
+                font-size: 1.25rem;
+                color: var(--text-primary) !important;
+                text-decoration: none;
+                letter-spacing: -0.02em;
+            }
+
+                .nav-brand span {
+                    color: var(--accent);
+                }
+
+            .nav-links {
+                display: flex;
+                gap: 2rem;
+                list-style: none;
+            }
+
+                .nav-links a {
+                    font-family: var(--font-mono);
+                    font-size: 0.78rem;
+                    color: var(--text-muted);
+                    text-decoration: none;
+                    letter-spacing: 0.08em;
+                    text-transform: uppercase;
+                    transition: color var(--transition);
+                    position: relative;
+                }
+
+                    .nav-links a::after {
+                        content: '';
+                        position: absolute;
+                        bottom: -4px;
+                        left: 0;
+                        width: 0;
+                        height: 1px;
+                        background: var(--accent);
+                        transition: width var(--transition);
+                    }
+
+                    .nav-links a:hover, .nav-links a.active {
+                        color: var(--accent);
+                    }
+
+                        .nav-links a:hover::after {
+                            width: 100%;
+                        }
+
+            .nav-cta {
+                font-family: var(--font-mono);
+                font-size: 0.75rem;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: var(--accent);
+                border: 1px solid var(--accent);
+                padding: 0.45rem 1.1rem;
+                border-radius: 4px;
+                text-decoration: none;
+                transition: background var(--transition), color var(--transition);
+            }
+
+                .nav-cta:hover {
+                    background: var(--accent);
+                    color: #000;
+                }
+
+            /* Mobile Menu Toggle */
+            .hamburger {
+                display: none;
+                flex-direction: column;
+                gap: 5px;
+                cursor: none;
+                background: none;
+                border: none;
+                padding: 4px;
+            }
+
+                .hamburger span {
+                    display: block;
+                    width: 24px;
+                    height: 2px;
+                    background: var(--text-primary);
+                    transition: var(--transition);
+                }
+
+                .hamburger.open span:nth-child(1) {
+                    transform: rotate(45deg) translate(5px, 5px);
+                }
+
+                .hamburger.open span:nth-child(2) {
+                    opacity: 0;
+                }
+
+                .hamburger.open span:nth-child(3) {
+                    transform: rotate(-45deg) translate(5px, -5px);
+                }
+
+            .mobile-menu {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(8,12,18,0.97);
+                backdrop-filter: blur(24px);
+                z-index: 999;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 2.5rem;
+            }
+
+                .mobile-menu.open {
+                    display: flex;
+                }
+
+                .mobile-menu a {
+                    font-family: var(--font-display);
+                    font-size: 2rem;
+                    font-weight: 700;
+                    color: var(--text-primary);
+                    text-decoration: none;
+                    transition: color var(--transition);
+                }
+
+                    .mobile-menu a:hover {
+                        color: var(--accent);
+                    }
+
+            /* =========================================
+           HERO SECTION
+        ========================================= */
+            #hero {
+                position: relative;
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                padding: 120px 0 80px;
+                z-index: 1;
+                overflow: hidden;
+            }
+
+            .hero-eyebrow {
+                font-family: var(--font-mono);
+                font-size: 0.75rem;
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                color: var(--accent);
+                margin-bottom: 1.5rem;
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+            }
+
+                .hero-eyebrow::before {
+                    content: '';
+                    width: 32px;
+                    height: 1px;
+                    background: var(--accent);
+                }
+
+            .hero-name {
+                font-family: var(--font-display);
+                font-size: clamp(3rem, 8vw, 7rem);
+                font-weight: 800;
+                line-height: 0.95;
+                letter-spacing: -0.04em;
+                color: var(--text-primary);
+                margin-bottom: 0.5rem;
+            }
+
+                .hero-name .accent-word {
+                    color: var(--accent);
+                }
+
+            .hero-title {
+                font-family: var(--font-display);
+                font-size: clamp(1.1rem, 2.5vw, 1.7rem);
+                font-weight: 600;
+                color: var(--text-muted);
+                margin-bottom: 1.5rem;
+                letter-spacing: -0.01em;
+            }
+
+            .hero-desc {
+                font-size: 1rem;
+                color: var(--text-muted);
+                max-width: 500px;
+                line-height: 1.8;
+                margin-bottom: 2.5rem;
+            }
+
+            .hero-tags {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.6rem;
+                margin-bottom: 2.5rem;
+            }
+
+            .hero-tag {
+                font-family: var(--font-mono);
+                font-size: 0.7rem;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: var(--accent);
+                background: var(--accent-dim);
+                border: 1px solid var(--border);
+                padding: 0.3rem 0.75rem;
+                border-radius: 2px;
+            }
+
+            .hero-actions {
+                display: flex;
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+
+            .btn-primary-custom {
+                font-family: var(--font-mono);
+                font-size: 0.78rem;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                background: var(--accent);
+                color: #000;
+                border: none;
+                padding: 0.85rem 2rem;
+                border-radius: 4px;
+                text-decoration: none;
+                font-weight: 500;
+                transition: box-shadow var(--transition), transform var(--transition);
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+                .btn-primary-custom:hover {
+                    box-shadow: 0 0 32px var(--accent-glow);
+                    transform: translateY(-2px);
+                    color: #000;
+                }
+
+            .btn-outline-custom {
+                font-family: var(--font-mono);
+                font-size: 0.78rem;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                background: transparent;
+                color: var(--text-primary);
+                border: 1px solid var(--border);
+                padding: 0.85rem 2rem;
+                border-radius: 4px;
+                text-decoration: none;
+                font-weight: 400;
+                transition: border-color var(--transition), color var(--transition), transform var(--transition);
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+                .btn-outline-custom:hover {
+                    border-color: var(--accent);
+                    color: var(--accent);
+                    transform: translateY(-2px);
+                }
+
+            .hero-social {
+                display: flex;
+                flex-direction: column;
+                gap: 1.25rem;
+                position: absolute;
+                right: 2rem;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+
+                .hero-social a {
+                    color: var(--text-dim);
+                    font-size: 1.1rem;
+                    transition: color var(--transition), transform var(--transition);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 38px;
+                    height: 38px;
+                    border: 1px solid var(--border);
+                    border-radius: 50%;
+                }
+
+                    .hero-social a:hover {
+                        color: var(--accent);
+                        border-color: var(--accent);
+                        transform: translateX(-4px);
+                        box-shadow: 0 0 16px var(--accent-glow);
+                    }
+
+            .hero-visual {
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .hero-avatar-wrap {
+                position: relative;
+                width: 340px;
+                height: 340px;
+            }
+
+            .avatar-ring {
+                position: absolute;
+                inset: -20px;
+                border-radius: 50%;
+                border: 1px solid var(--border);
+                animation: rotateRing 20s linear infinite;
+            }
+
+                .avatar-ring::before {
+                    content: '';
+                    position: absolute;
+                    top: -3px;
+                    left: 50%;
+                    width: 6px;
+                    height: 6px;
+                    background: var(--accent);
+                    border-radius: 50%;
+                    transform: translateX(-50%);
+                    box-shadow: 0 0 12px var(--accent);
+                }
+
+            @keyframes rotateRing {
+                from {
+                    transform: rotate(0deg);
+                }
+
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+
+            .avatar-placeholder {
+                width: 340px;
+                height: 340px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, #0d1420 0%, #111927 50%, #0a1018 100%);
+                border: 1px solid var(--border);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                overflow: hidden;
+                position: relative;
+            }
+
+            .avatar-initials {
+                font-family: var(--font-display);
+                font-size: 5.5rem;
+                font-weight: 800;
+                color: var(--accent);
+                line-height: 1;
+                text-shadow: 0 0 40px var(--accent-glow);
+                letter-spacing: -0.04em;
+            }
+
+            .avatar-subtitle {
+                font-family: var(--font-mono);
+                font-size: 0.65rem;
+                color: var(--text-muted);
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                margin-top: 0.5rem;
+            }
+
+            .avatar-glow {
+                position: absolute;
+                width: 200px;
+                height: 200px;
+                background: radial-gradient(circle, var(--accent-dim) 0%, transparent 70%);
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+            }
+
+            .stat-float {
+                position: absolute;
+                background: var(--bg-card);
+                border: 1px solid var(--border);
+                border-radius: var(--radius);
+                padding: 0.85rem 1.25rem;
+                backdrop-filter: blur(12px);
+            }
+
+            .stat-float-1 {
+                top: 10%;
+                left: -15%;
+                animation: floatY 4s ease-in-out infinite;
+            }
+
+            .stat-float-2 {
+                bottom: 15%;
+                right: -15%;
+                animation: floatY 5s ease-in-out infinite 1s;
+            }
+
+            .stat-float-num {
+                font-family: var(--font-display);
+                font-size: 1.5rem;
+                font-weight: 800;
+                color: var(--accent);
+                line-height: 1;
+            }
+
+            .stat-float-label {
+                font-family: var(--font-mono);
+                font-size: 0.65rem;
+                color: var(--text-muted);
+                text-transform: uppercase;
+                letter-spacing: 0.1em;
+                margin-top: 2px;
+            }
+
+            @keyframes floatY {
+                0%, 100% {
+                    transform: translateY(0);
+                }
+
+                50% {
+                    transform: translateY(-10px);
+                }
+            }
+
+            /* =========================================
+           SECTION COMMONS
+        ========================================= */
+            section {
+                position: relative;
+                z-index: 1;
+            }
+
+            .section-pad {
+                padding: 100px 0;
+            }
+
+            .section-label {
+                font-family: var(--font-mono);
+                font-size: 0.72rem;
+                letter-spacing: 0.25em;
+                text-transform: uppercase;
+                color: var(--accent);
+                margin-bottom: 0.75rem;
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+            }
+
+                .section-label::after {
+                    content: '';
+                    flex: 1;
+                    height: 1px;
+                    background: var(--border);
+                }
+
+            .section-title {
+                font-family: var(--font-display);
+                font-size: clamp(2rem, 4vw, 3.2rem);
+                font-weight: 800;
+                letter-spacing: -0.03em;
+                color: var(--text-primary);
+                line-height: 1.05;
+            }
+
+                .section-title span {
+                    color: var(--accent);
+                }
+
+            /* =========================================
+           ABOUT SECTION
+        ========================================= */
+            #about {
+                background: var(--bg-card);
+            }
+
+            .about-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 5rem;
+                align-items: center;
+            }
+
+            .about-text p {
+                color: var(--text-muted);
+                line-height: 1.9;
+                margin-bottom: 1.25rem;
+                font-size: 0.97rem;
+            }
+
+            .about-facts {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 1px;
+                background: var(--border);
+                border: 1px solid var(--border);
+                border-radius: var(--radius);
+                overflow: hidden;
+                margin-top: 2rem;
+            }
+
+            .fact-item {
+                background: var(--bg-card);
+                padding: 1.5rem;
+                transition: background var(--transition);
+            }
+
+                .fact-item:hover {
+                    background: var(--bg-surface);
+                }
+
+            .fact-num {
+                font-family: var(--font-display);
+                font-size: 2.2rem;
+                font-weight: 800;
+                color: var(--accent);
+                line-height: 1;
+            }
+
+            .fact-label {
+                font-size: 0.8rem;
+                color: var(--text-muted);
+                margin-top: 4px;
+            }
+
+            .about-code-block {
+                background: var(--bg-deep);
+                border: 1px solid var(--border);
+                border-radius: var(--radius-lg);
+                padding: 2rem;
+                font-family: var(--font-mono);
+                font-size: 0.82rem;
+                line-height: 2;
+                position: relative;
+                overflow: hidden;
+            }
+
+                .about-code-block::before {
+                    content: 'about.json';
+                    position: absolute;
+                    top: 1rem;
+                    left: 1rem;
+                    font-size: 0.65rem;
+                    color: var(--text-dim);
+                    letter-spacing: 0.1em;
+                }
+
+                .about-code-block .dots {
+                    position: absolute;
+                    top: 1rem;
+                    right: 1rem;
+                    display: flex;
+                    gap: 5px;
+                }
+
+                .about-code-block .dot {
+                    width: 10px;
+                    height: 10px;
+                    border-radius: 50%;
+                }
+
+            .dot-r {
+                background: #ff5f56;
+            }
+
+            .dot-y {
+                background: #ffbd2e;
+            }
+
+            .dot-g {
+                background: #27c93f;
+            }
+
+            .code-key {
+                color: #7ec8e3;
+            }
+
+            .code-str {
+                color: #c3e88d;
+            }
+
+            .code-num {
+                color: var(--gold);
+            }
+
+            .code-bool {
+                color: #f78c6c;
+            }
+
+            .code-muted {
+                color: var(--text-dim);
+            }
+
+            .code-content {
+                margin-top: 2rem;
+            }
+
+            /* =========================================
+           SKILLS SECTION
+        ========================================= */
+            #skills {
+                background: var(--bg-deep);
+            }
+
+            .skills-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .skill-card {
+                background: var(--bg-card);
+                border: 1px solid var(--border);
+                border-radius: var(--radius);
+                padding: 1.75rem;
+                position: relative;
+                overflow: hidden;
+                transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+                cursor: none;
+            }
+
+                .skill-card::before {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    height: 2px;
+                    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+                    opacity: 0;
+                    transition: opacity var(--transition);
+                }
+
+                .skill-card:hover {
+                    transform: translateY(-6px);
+                    border-color: var(--accent);
+                    box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 0 1px var(--border);
+                }
+
+                    .skill-card:hover::before {
+                        opacity: 1;
+                    }
+
+            .skill-icon {
+                width: 44px;
+                height: 44px;
+                background: var(--accent-dim);
+                border-radius: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.3rem;
+                margin-bottom: 1rem;
+                color: var(--accent);
+            }
+
+            .skill-name {
+                font-family: var(--font-display);
+                font-size: 1rem;
+                font-weight: 700;
+                color: var(--text-primary);
+                margin-bottom: 0.5rem;
+            }
+
+            .skill-level {
+                font-family: var(--font-mono);
+                font-size: 0.65rem;
+                color: var(--accent);
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                margin-bottom: 1rem;
+            }
+
+            .skill-bar {
+                height: 3px;
+                background: var(--bg-surface);
+                border-radius: 2px;
+                overflow: hidden;
+            }
+
+            .skill-bar-fill {
+                height: 100%;
+                background: linear-gradient(90deg, var(--accent), #00ffdd);
+                border-radius: 2px;
+                width: 0%;
+                transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
+            /* =========================================
+           EXPERIENCE SECTION
+        ========================================= */
+            #experience {
+                background: var(--bg-card);
+            }
+
+            .timeline {
+                position: relative;
+                padding-left: 2rem;
+            }
+
+                .timeline::before {
+                    content: '';
+                    position: absolute;
+                    left: 0;
+                    top: 8px;
+                    bottom: 0;
+                    width: 1px;
+                    background: linear-gradient(to bottom, var(--accent), transparent);
+                }
+
+            .timeline-item {
+                position: relative;
+                margin-bottom: 3.5rem;
+                opacity: 0;
+                transform: translateX(-20px);
+                transition: opacity 0.6s ease, transform 0.6s ease;
+            }
+
+                .timeline-item.visible {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+
+                .timeline-item::before {
+                    content: '';
+                    position: absolute;
+                    left: -2.45rem;
+                    top: 8px;
+                    width: 10px;
+                    height: 10px;
+                    border-radius: 50%;
+                    background: var(--accent);
+                    box-shadow: 0 0 12px var(--accent);
+                }
+
+            .timeline-period {
+                font-family: var(--font-mono);
+                font-size: 0.68rem;
+                color: var(--accent);
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                margin-bottom: 0.5rem;
+            }
+
+            .timeline-role {
+                font-family: var(--font-display);
+                font-size: 1.3rem;
+                font-weight: 700;
+                color: var(--text-primary);
+                margin-bottom: 0.25rem;
+            }
+
+            .timeline-company {
+                font-size: 0.9rem;
+                color: var(--text-muted);
+                margin-bottom: 1rem;
+            }
+
+                .timeline-company span {
+                    color: var(--accent);
+                    font-weight: 500;
+                }
+
+            .timeline-body {
+                background: var(--bg-surface);
+                border: 1px solid var(--border);
+                border-radius: var(--radius);
+                padding: 1.5rem;
+            }
+
+                .timeline-body ul {
+                    list-style: none;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 0.75rem;
+                }
+
+                .timeline-body li {
+                    font-size: 0.88rem;
+                    color: var(--text-muted);
+                    padding-left: 1.25rem;
+                    position: relative;
+                    line-height: 1.6;
+                }
+
+                    .timeline-body li::before {
+                        content: '▸';
+                        position: absolute;
+                        left: 0;
+                        color: var(--accent);
+                        font-size: 0.7rem;
+                        top: 2px;
+                    }
+
+            .timeline-tags {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                margin-top: 1rem;
+            }
+
+            .timeline-tag {
+                font-family: var(--font-mono);
+                font-size: 0.65rem;
+                color: var(--text-dim);
+                background: var(--bg-deep);
+                border: 1px solid var(--border);
+                padding: 0.25rem 0.6rem;
+                border-radius: 3px;
+                letter-spacing: 0.05em;
+            }
+
+            /* =========================================
+           PROJECTS SECTION
+        ========================================= */
+            #projects {
+                background: var(--bg-deep);
+            }
+
+            .projects-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .project-card {
+                background: var(--bg-card);
+                border: 1px solid var(--border);
+                border-radius: var(--radius-lg);
+                overflow: hidden;
+                transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+                cursor: none;
+                display: flex;
+                flex-direction: column;
+            }
+
+                .project-card:hover {
+                    transform: translateY(-8px);
+                    box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+                    border-color: rgba(0,212,180,0.3);
+                }
+
+            .project-header {
+                padding: 2rem 2rem 1.5rem;
+                border-bottom: 1px solid var(--border);
+                position: relative;
+            }
+
+            .project-num {
+                font-family: var(--font-mono);
+                font-size: 0.65rem;
+                color: var(--text-dim);
+                letter-spacing: 0.15em;
+                text-transform: uppercase;
+                margin-bottom: 1rem;
+            }
+
+            .project-icon {
+                width: 48px;
+                height: 48px;
+                background: var(--accent-dim);
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.4rem;
+                color: var(--accent);
+                margin-bottom: 1rem;
+            }
+
+            .project-title {
+                font-family: var(--font-display);
+                font-size: 1.2rem;
+                font-weight: 700;
+                color: var(--text-primary);
+                margin-bottom: 0.5rem;
+                line-height: 1.2;
+            }
+
+            .project-subtitle {
+                font-size: 0.82rem;
+                color: var(--accent);
+                font-family: var(--font-mono);
+                letter-spacing: 0.05em;
+            }
+
+            .project-body {
+                padding: 1.5rem 2rem;
+                flex: 1;
+            }
+
+            .project-desc {
+                font-size: 0.87rem;
+                color: var(--text-muted);
+                line-height: 1.7;
+                margin-bottom: 1.25rem;
+            }
+
+            .project-feat {
+                display: flex;
+                flex-direction: column;
+                gap: 0.6rem;
+            }
+
+            .project-feat-item {
+                font-size: 0.82rem;
+                color: var(--text-muted);
+                display: flex;
+                align-items: flex-start;
+                gap: 0.5rem;
+                line-height: 1.5;
+            }
+
+                .project-feat-item i {
+                    color: var(--accent);
+                    font-size: 0.7rem;
+                    margin-top: 3px;
+                    flex-shrink: 0;
+                }
+
+            .project-footer {
+                padding: 1.25rem 2rem;
+                border-top: 1px solid var(--border);
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+
+            .project-tech {
+                font-family: var(--font-mono);
+                font-size: 0.64rem;
+                color: var(--text-dim);
+                background: var(--bg-surface);
+                padding: 0.25rem 0.6rem;
+                border-radius: 3px;
+                border: 1px solid var(--border);
+                letter-spacing: 0.05em;
+            }
+
+            /* =========================================
+           CONTACT SECTION
+        ========================================= */
+            #contact {
+                background: var(--bg-card);
+            }
+
+            .contact-grid {
+                display: grid;
+                grid-template-columns: 1fr 1.4fr;
+                gap: 4rem;
+                align-items: start;
+            }
+
+            .contact-info h3 {
+                font-family: var(--font-display);
+                font-size: 1.5rem;
+                font-weight: 700;
+                color: var(--text-primary);
+                margin-bottom: 1rem;
+            }
+
+            .contact-info p {
+                color: var(--text-muted);
+                line-height: 1.8;
+                font-size: 0.93rem;
+                margin-bottom: 2rem;
+            }
+
+            .contact-links {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .contact-link {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                color: var(--text-muted);
+                text-decoration: none;
+                font-size: 0.9rem;
+                transition: color var(--transition);
+                padding: 0.75rem 1rem;
+                border: 1px solid transparent;
+                border-radius: var(--radius);
+                transition: all var(--transition);
+            }
+
+                .contact-link:hover {
+                    color: var(--accent);
+                    border-color: var(--border);
+                    background: var(--bg-surface);
+                }
+
+            .contact-link-icon {
+                width: 36px;
+                height: 36px;
+                background: var(--accent-dim);
+                border-radius: 8px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: var(--accent);
+                font-size: 1rem;
+                flex-shrink: 0;
+            }
+
+            /* Contact Form */
+            .contact-form {
+                display: flex;
+                flex-direction: column;
+                gap: 1.25rem;
+            }
+
+            .form-row {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+
+            .form-group {
+                display: flex;
+                flex-direction: column;
+                gap: 0.4rem;
+            }
+
+            .form-label {
+                font-family: var(--font-mono);
+                font-size: 0.68rem;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                color: var(--text-muted);
+            }
+
+            .form-control-custom {
+                background: var(--bg-deep);
+                border: 1px solid var(--border);
+                border-radius: var(--radius);
+                padding: 0.85rem 1.1rem;
+                color: var(--text-primary);
+                font-family: var(--font-body);
+                font-size: 0.9rem;
+                width: 100%;
+                transition: border-color var(--transition), box-shadow var(--transition);
+                outline: none;
+                resize: none;
+            }
+
+                .form-control-custom:focus {
+                    border-color: var(--accent);
+                    box-shadow: 0 0 0 3px var(--accent-dim);
+                }
+
+                .form-control-custom::placeholder {
+                    color: var(--text-dim);
+                }
+
+            .btn-send {
+                font-family: var(--font-mono);
+                font-size: 0.8rem;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                background: var(--accent);
+                color: #000;
+                border: none;
+                padding: 1rem 2rem;
+                border-radius: var(--radius);
+                font-weight: 500;
+                width: 100%;
+                transition: box-shadow var(--transition), transform var(--transition);
+                cursor: none;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.5rem;
+            }
+
+                .btn-send:hover {
+                    box-shadow: 0 0 32px var(--accent-glow);
+                    transform: translateY(-2px);
+                }
+
+            .form-success {
+                display: none;
+                background: rgba(0,212,180,0.1);
+                border: 1px solid var(--accent);
+                border-radius: var(--radius);
+                padding: 1rem 1.25rem;
+                color: var(--accent);
+                font-family: var(--font-mono);
+                font-size: 0.82rem;
+                text-align: center;
+            }
+
+            /* =========================================
+           FOOTER
+        ========================================= */
+            footer {
+                background: var(--bg-deep);
+                border-top: 1px solid var(--border);
+                padding: 3rem 0;
+                position: relative;
+                z-index: 1;
+            }
+
+            .footer-inner {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 1.5rem;
+            }
+
+            .footer-brand {
+                font-family: var(--font-display);
+                font-size: 1.1rem;
+                font-weight: 800;
+                color: var(--text-muted);
+                letter-spacing: -0.02em;
+            }
+
+                .footer-brand span {
+                    color: var(--accent);
+                }
+
+            .footer-copy {
+                font-family: var(--font-mono);
+                font-size: 0.72rem;
+                color: var(--text-dim);
+                letter-spacing: 0.05em;
+            }
+
+            .footer-socials {
+                display: flex;
+                gap: 1rem;
+            }
+
+                .footer-socials a {
+                    color: var(--text-dim);
+                    font-size: 1rem;
+                    transition: color var(--transition);
+                }
+
+                    .footer-socials a:hover {
+                        color: var(--accent);
+                    }
+
+            /* =========================================
+           BACK TO TOP
+        ========================================= */
+            #back-top {
+                position: fixed;
+                bottom: 2rem;
+                right: 2rem;
+                width: 40px;
+                height: 40px;
+                background: var(--accent);
+                color: #000;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1rem;
+                cursor: none;
+                z-index: 900;
+                opacity: 0;
+                transform: translateY(16px);
+                transition: opacity var(--transition), transform var(--transition);
+                text-decoration: none;
+                box-shadow: 0 4px 20px var(--accent-glow);
+            }
+
+                #back-top.visible {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+
+            /* =========================================
+           REVEAL ANIMATIONS
+        ========================================= */
+            .reveal {
+                opacity: 0;
+                transform: translateY(30px);
+                transition: opacity 0.7s ease, transform 0.7s ease;
+            }
+
+                .reveal.visible {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+
+            .reveal-delay-1 {
+                transition-delay: 0.1s;
+            }
+
+            .reveal-delay-2 {
+                transition-delay: 0.2s;
+            }
+
+            .reveal-delay-3 {
+                transition-delay: 0.3s;
+            }
+
+            .reveal-delay-4 {
+                transition-delay: 0.4s;
+            }
+
+            /* =========================================
+           UTILITIES
+        ========================================= */
+            .divider {
+                height: 1px;
+                background: var(--border);
+                margin: 0;
+            }
+
+            .text-accent {
+                color: var(--accent);
+            }
+
+            /* =========================================
+           RESPONSIVE
+        ========================================= */
+            @media (max-width: 1024px) {
+                .about-grid {
+                    grid-template-columns: 1fr;
+                    gap: 3rem;
+                }
+
+                .contact-grid {
+                    grid-template-columns: 1fr;
+                    gap: 2.5rem;
+                }
+
+                .stat-float-1, .stat-float-2 {
+                    display: none;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .nav-links, .nav-cta {
+                    display: none;
+                }
+
+                .hamburger {
+                    display: flex;
+                }
+
+                .hero-social {
+                    display: none;
+                }
+
+                .hero-visual {
+                    margin-top: 3rem;
+                }
+
+                .avatar-placeholder, .hero-avatar-wrap {
+                    width: 240px;
+                    height: 240px;
+                }
+
+                .avatar-initials {
+                    font-size: 4rem;
+                }
+
+                .section-pad {
+                    padding: 70px 0;
+                }
+
+                .form-row {
+                    grid-template-columns: 1fr;
+                }
+
+                .about-facts {
+                    grid-template-columns: 1fr 1fr;
+                }
+
+                .footer-inner {
+                    flex-direction: column;
+                    text-align: center;
+                    align-items: center;
+                }
+
+                body {
+                    cursor: auto;
+                }
+
+                #cursor-dot, #cursor-ring {
+                    display: none;
+                }
+            }
+
+            @media (max-width: 480px) {
+                .projects-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .skills-grid {
+                    grid-template-columns: 1fr 1fr;
+                }
+
+                .about-facts {
+                    grid-template-columns: 1fr;
+                }
+            }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring"></div>
+
+    <!-- Background Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- ====== NAVBAR ====== -->
+    <nav class="navbar-custom" id="navbar">
+        <div class="container d-flex align-items-center justify-content-between">
+            <a href="#hero" class="nav-brand">SJ<span></span></a>
+            <ul class="nav-links mb-0">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="resume.pdf" download class="nav-cta d-none d-lg-inline-flex align-items-center gap-2">
+                <i class="bi bi-download"></i> Resume
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="#about" class="mobile-nav-link">About</a>
+        <a href="#skills" class="mobile-nav-link">Skills</a>
+        <a href="#experience" class="mobile-nav-link">Experience</a>
+        <a href="#projects" class="mobile-nav-link">Projects</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+        <a href="resume.pdf" download class="btn-primary-custom">
+            <i class="bi bi-download"></i> Download Resume
+        </a>
+    </div>
+
+    <!-- ====== HERO ====== -->
+    <section id="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <div class="hero-eyebrow">Software Engineer</div>
+                    <h1 class="hero-name">
+                        Sudhir<br><span class="accent-word">Jadhav</span>
+                    </h1>
+                    <p class="hero-title">.NET Developer &amp; Enterprise Architect</p>
+                    <p class="hero-desc">
+                        Building robust enterprise-grade applications with C# ,ASP.NET Core, REST APIs, and Azure cloud solutions.
+                        Specialized in Insurance Domain And Fitness systems with a passion for clean, scalable architecture.
+                    </p>
+                    <div class="hero-tags">
+                        <span class="hero-tag">ASP.NET Core</span>
+                        <span class="hero-tag">SQL Server</span>
+                        <span class="hero-tag">REST APIs</span>
+                        <span class="hero-tag">Azure</span>
+                        <span class="hero-tag">Insurance Domain And Fitness and HelthCare</span>
+                    </div>
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn-primary-custom">
+                            View Work <i class="bi bi-arrow-right"></i>
+                        </a>
+                        <a href="#contact" class="btn-outline-custom">
+                            Get In Touch
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="hero-visual">
+                        <div class="hero-avatar-wrap">
+                            <div class="avatar-ring"></div>
+                            <div class="avatar-placeholder">
+                                <div class="avatar-glow"></div>
+                                <div class="avatar-initials">SJ</div>
+                                <div class="avatar-subtitle">.NET Developer</div>
+                            </div>
+                            <div class="stat-float stat-float-1">
+                                <div class="stat-float-num">3+</div>
+                                <div class="stat-float-label">Years Exp.</div>
+                            </div>
+                            <div class="stat-float stat-float-2">
+                                <div class="stat-float-num">5+</div>
+                                <div class="stat-float-label">Projects Done</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Side Social Links -->
+        <div class="hero-social">
+            <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="https://github.com" target="_blank" aria-label="GitHub"><i class="bi bi-github"></i></a>
+            <a href="mailto:jadhavsudhir0200@gmail.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
+        </div>
+    </section>
+
+    <!-- ====== ABOUT ====== -->
+    <section id="about" class="section-pad">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text reveal">
+                    <div class="section-label">About Me</div>
+                    <h2 class="section-title mb-4">Engineering solutions that <span>scale</span></h2>
+                    <p>
+                        I'm Sudhir Jadhav, a Senior .NET Developer with deep expertise in building enterprise-grade applications for the Insurance industry. My journey spans crafting high-performance REST APIs, designing SQL Server database architectures, and delivering Azure-hosted cloud solutions.
+                    </p>
+                    <p>
+                        My work in the Insurance domain has given me hands-on experience with carrier integrations, reconciliation systems, and policy management platforms — combining technical precision with domain knowledge to build systems that matter.
+                    </p>
+                    <p>
+                        I believe great software is built at the intersection of clean architecture, domain expertise, and a relentless focus on reliability and performance.
+                    </p>
+                    <div class="about-facts reveal reveal-delay-2">
+                        <div class="fact-item">
+                            <div class="fact-num">3+</div>
+                            <div class="fact-label">Years of Experience</div>
+                        </div>
+                        <div class="fact-item">
+                            <div class="fact-num">5+</div>
+                            <div class="fact-label">Projects Delivered</div>
+                        </div>
+                        <div class="fact-item">
+                            <div class="fact-num">3+</div>
+                            <div class="fact-label">Insurance Clients</div>
+                        </div>
+                        <div class="fact-item">
+                            <div class="fact-num">3</div>
+                            <div class="fact-label">Cloud Certifications</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal reveal-delay-2">
+                    <div class="about-code-block">
+                        <div class="dots">
+                            <span class="dot dot-r"></span>
+                            <span class="dot dot-y"></span>
+                            <span class="dot dot-g"></span>
+                        </div>
+                        <div class="code-content">
+                            <div><span class="code-muted">{</span></div>
+                            <div>&nbsp;&nbsp;<span class="code-key">"name"</span>: <span class="code-str">"Sudhir Jadhav"</span>,</div>
+                            <div>&nbsp;&nbsp;<span class="code-key">"role"</span>: <span class="code-str">".NET Developer"</span>,</div>
+                            <div>&nbsp;&nbsp;<span class="code-key">"domain"</span>: <span class="code-str">"Insurance &amp; Enterprise"</span>,</div>
+                            <div>&nbsp;&nbsp;<span class="code-key">"experience_years"</span>: <span class="code-num">3+</span>,</div>
+                            <div>&nbsp;&nbsp;<span class="code-key">"core_stack"</span>: [</div>
+                            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-str">"ASP.NET Core"</span>,</div>
+                            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-str">"C#"</span>,</div>
+                            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-str">"SQL Server"</span>,</div>
+                            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-str">"Azure"</span></div>
+                            <div>&nbsp;&nbsp;],</div>
+                            <div>&nbsp;&nbsp;<span class="code-key">"open_to_work"</span>: <span class="code-bool">true</span>,</div>
+                            <div>&nbsp;&nbsp;<span class="code-key">"location"</span>: <span class="code-str">"India"</span></div>
+                            <div><span class="code-muted">}</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== SKILLS ====== -->
+    <section id="skills" class="section-pad">
+        <div class="container">
+            <div class="text-center mb-5 reveal">
+                <div class="section-label justify-content-center">Technical Skills</div>
+                <h2 class="section-title">Tools &amp; <span>Technologies</span></h2>
+            </div>
+            <div class="skills-grid">
+                <!-- Skill Cards -->
+                <div class="skill-card reveal">
+                    <div class="skill-icon"><i class="bi bi-braces"></i></div>
+                    <div class="skill-name">ASP.NET Core</div>
+                    <div class="skill-level">Expert</div>
+                    <div class="skill-bar"><div class="skill-bar-fill" data-width="92"></div></div>
+                </div>
+                <div class="skill-card reveal reveal-delay-1">
+                    <div class="skill-icon"><i class="bi bi-code-slash"></i></div>
+                    <div class="skill-name">C# Language</div>
+                    <div class="skill-level">Expert</div>
+                    <div class="skill-bar"><div class="skill-bar-fill" data-width="94"></div></div>
+                </div>
+                <div class="skill-card reveal reveal-delay-2">
+                    <div class="skill-icon"><i class="bi bi-database"></i></div>
+                    <div class="skill-name">SQL Server</div>
+                    <div class="skill-level">Expert</div>
+                    <div class="skill-bar"><div class="skill-bar-fill" data-width="90"></div></div>
+                </div>
+                <div class="skill-card reveal reveal-delay-3">
+                    <div class="skill-icon"><i class="bi bi-plug"></i></div>
+                    <div class="skill-name">REST APIs</div>
+                    <div class="skill-level">Expert</div>
+                    <div class="skill-bar"><div class="skill-bar-fill" data-width="93"></div></div>
+                </div>
+                <div class="skill-card reveal">
+                    <div class="skill-icon"><i class="bi bi-cloud"></i></div>
+                    <div class="skill-name">Microsoft Azure</div>
+                    <div class="skill-level">Proficient</div>
+                    <div class="skill-bar"><div class="skill-bar-fill" data-width="78"></div></div>
+                </div>
+                <div class="skill-card reveal reveal-delay-1">
+                    <div class="skill-icon"><i class="bi bi-triangle"></i></div>
+                    <div class="skill-name">Angular</div>
+                    <div class="skill-level">Intermediate</div>
+                    <div class="skill-bar"><div class="skill-bar-fill" data-width="60"></div></div>
+                </div>
+                <div class="skill-card reveal reveal-delay-2">
+                    <div class="skill-icon"><i class="bi bi-shield-check"></i></div>
+                    <div class="skill-name">Insurance Domain</div>
+                    <div class="skill-level">Expert</div>
+                    <div class="skill-bar"><div class="skill-bar-fill" data-width="88"></div></div>
+                </div>
+                <div class="skill-card reveal reveal-delay-3">
+                    <div class="skill-icon"><i class="bi bi-gear"></i></div>
+                    <div class="skill-name">Guidewire Basics</div>
+                    <div class="skill-level">Familiar</div>
+                    <div class="skill-bar"><div class="skill-bar-fill" data-width="50"></div></div>
+                </div>
+                <div class="skill-card reveal">
+                    <div class="skill-icon"><i class="bi bi-arrow-left-right"></i></div>
+                    <div class="skill-name">API Integration</div>
+                    <div class="skill-level">Expert</div>
+                    <div class="skill-bar"><div class="skill-bar-fill" data-width="91"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== EXPERIENCE ====== -->
+    <section id="experience" class="section-pad">
+        <div class="container">
+            <div class="mb-5 reveal">
+                <div class="section-label">Career Journey</div>
+                <h2 class="section-title">Work <span>Experience</span></h2>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-9">
+                    <div class="timeline">
+
+                        <!-- Experience 1 -->
+                        <div class="timeline-item">
+                            <div class="timeline-period">Jun 2025 — Jan 2026</div>
+
+                            <div class="timeline-role">
+                                SRE / .NET Software Engineer
+                            </div>
+
+                            <div class="timeline-company">
+                                Aptly Professional Services India Pvt Ltd · Hyderabad
+                                &nbsp;·&nbsp;
+                                <span>Client: Microsoft</span>
+                            </div>
+
+                            <div class="timeline-body">
+                                <p>
+                                    Worked on AppReg Portal, a Microsoft application
+                                    used for secure application registration, onboarding,
+                                    configuration management, and monitoring services.
+                                </p>
+
+                                <ul>
+                                    <li>
+                                        Monitored application health, performance, and
+                                        availability ensuring SLA compliance
+                                    </li>
+
+                                    <li>
+                                        Managed production incidents and performed
+                                        root cause analysis in live environments
+                                    </li>
+
+                                    <li>
+                                        Collaborated with development and operations
+                                        teams for continuous service stability
+                                    </li>
+
+                                    <li>
+                                        Supported application onboarding,
+                                        enhancements, and deployment activities
+                                    </li>
+                                </ul>
+
+                                <div class="timeline-tags">
+                                    <span class="timeline-tag">ASP.NET Core</span>
+                                    <span class="timeline-tag">C#</span>
+                                    <span class="timeline-tag">Azure</span>
+                                    <span class="timeline-tag">Azure DevOps</span>
+                                    <span class="timeline-tag">SQL Server</span>
+                                    <span class="timeline-tag">Git/TFS</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Experience 2 -->
+                        <div class="timeline-item">
+
+                            <div class="timeline-period">
+                                Jun 2022 — Dec 2024
+                            </div>
+
+                            <div class="timeline-role">
+                                Associate Software Developer
+                            </div>
+
+                            <div class="timeline-company">
+                                BlueBenz Digitization Pvt Ltd · Pune
+                                &nbsp;·&nbsp;
+                                <span>.NET Full Stack Developer</span>
+                            </div>
+
+                            <div class="timeline-body">
+
+                                <p>
+                                    Worked on multiple enterprise web applications
+                                    using ASP.NET Core, Angular, SQL Server,
+                                    and RESTful APIs.
+                                </p>
+
+                                <ul>
+                                    <li>
+                                        Developed Angular UI components with
+                                        validations and event handling
+                                    </li>
+
+                                    <li>
+                                        Designed and implemented RESTful APIs
+                                        using ASP.NET Core and C#
+                                    </li>
+
+                                    <li>
+                                        Integrated SQL Server database operations
+                                        using Entity Framework and LINQ
+                                    </li>
+
+                                    <li>
+                                        Performed bug fixing, enhancements,
+                                        and API testing
+                                    </li>
+
+                                    <li>
+                                        Used Azure DevOps and Git/TFS for
+                                        version control and deployment support
+                                    </li>
+                                </ul>
+
+                                <div class="timeline-tags">
+                                    <span class="timeline-tag">ASP.NET Core</span>
+                                    <span class="timeline-tag">Angular 12</span>
+                                    <span class="timeline-tag">C#</span>
+                                    <span class="timeline-tag">SQL Server</span>
+                                    <span class="timeline-tag">REST APIs</span>
+                                    <span class="timeline-tag">Azure DevOps</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Project 1 -->
+                        <div class="timeline-item">
+
+                            <div class="timeline-period">Project</div>
+
+                            <div class="timeline-role">
+                                Caliber – Fitness Tracking Application
+                            </div>
+
+                            <div class="timeline-company">
+                                Backend Developer
+                            </div>
+
+                            <div class="timeline-body">
+
+                                <ul>
+                                    <li>
+                                        Developed fitness monitoring features for
+                                        heart rate, breathing patterns,
+                                        and fat burn tracking
+                                    </li>
+
+                                    <li>
+                                        Built scalable backend APIs and integrated
+                                        cloud-based services
+                                    </li>
+
+                                    <li>
+                                        Worked with Angular frontend and
+                                        SQL Server database integration
+                                    </li>
+
+                                    <li>
+                                        Supported wearable device integration
+                                        and analytics modules
+                                    </li>
+                                </ul>
+
+                                <div class="timeline-tags">
+                                    <span class="timeline-tag">Angular 12</span>
+                                    <span class="timeline-tag">ASP.NET Core</span>
+                                    <span class="timeline-tag">Entity Framework</span>
+                                    <span class="timeline-tag">SQL Server</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Project 2 -->
+                        <div class="timeline-item">
+
+                            <div class="timeline-period">Project</div>
+
+                            <div class="timeline-role">
+                                Contract (Legal) Management Tool
+                            </div>
+
+                            <div class="timeline-company">
+                                Full Stack Developer
+                            </div>
+
+                            <div class="timeline-body">
+
+                                <ul>
+                                    <li>
+                                        Developed enterprise contract lifecycle
+                                        management application
+                                    </li>
+
+                                    <li>
+                                        Worked on Angular frontend and
+                                        ASP.NET backend modules
+                                    </li>
+
+                                    <li>
+                                        Implemented workflow approvals,
+                                        notifications, and secure document handling
+                                    </li>
+
+                                    <li>
+                                        Maintained application and provided
+                                        enhancement support to clients
+                                    </li>
+                                </ul>
+
+                                <div class="timeline-tags">
+                                    <span class="timeline-tag">Angular 11</span>
+                                    <span class="timeline-tag">ASP.NET MVC</span>
+                                    <span class="timeline-tag">Web API</span>
+                                    <span class="timeline-tag">ADO.NET</span>
+                                    <span class="timeline-tag">Entity Framework</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== PROJECTS ====== -->
+    <section id="projects" class="section-pad">
+        <div class="container">
+            <div class="text-center mb-5 reveal">
+                <div class="section-label justify-content-center">Featured Work</div>
+                <h2 class="section-title">Selected <span>Projects</span></h2>
+            </div>
+            <div class="projects-grid">
+
+                <div class="project-card reveal">
+                    <div class="project-header">
+                        <div class="project-num">01 / Insurance Integration</div>
+                        <div class="project-icon"><i class="bi bi-house-check"></i></div>
+                        <div class="project-title">Hippo Insurance Integration</div>
+                        <div class="project-subtitle">Carrier API Platform</div>
+                    </div>
+                    <div class="project-body">
+                        <p class="project-desc">
+                            End-to-end API integration platform connecting with Hippo Insurance carrier for automated policy issuance, endorsements, renewals, and claims processing.
+                        </p>
+                        <div class="project-feat">
+                            <div class="project-feat-item"><i class="bi bi-check-circle-fill"></i> Real-time policy quoting and bind API flows</div>
+                            <div class="project-feat-item"><i class="bi bi-check-circle-fill"></i> Automated endorsement and renewal processing</div>
+                            <div class="project-feat-item"><i class="bi bi-check-circle-fill"></i> Secure data transformation and validation pipeline</div>
+                            <div class="project-feat-item"><i class="bi bi-check-circle-fill"></i> Webhook-based event notification system</div>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <span class="project-tech">ASP.NET Core</span>
+                        <span class="project-tech">C#</span>
+                        <span class="project-tech">REST API</span>
+                        <span class="project-tech">SQL Server</span>
+                        <span class="project-tech">Azure</span>
+                    </div>
+                </div>
+
+                <div class="project-card reveal reveal-delay-1">
+                    <div class="project-header">
+                        <div class="project-num">02 / Insurance Integration</div>
+                        <div class="project-icon"><i class="bi bi-building"></i></div>
+                        <div class="project-title">Delos Carrier Integration</div>
+                        <div class="project-subtitle">Enterprise Carrier Platform</div>
+                    </div>
+                    <div class="project-body">
+                        <p class="project-desc">
+                            Full-stack integration solution for Delos Insurance carrier enabling seamless data exchange for homeowners insurance policy lifecycle management.
+                        </p>
+                        <div class="project-feat">
+                            <div class="project-feat-item"><i class="bi bi-check-circle-fill"></i> Policy submission, binding, and issuance workflows</div>
+                            <div class="project-feat-item"><i class="bi bi-check-circle-fill"></i> Multi-state compliance and rating engine integration</div>
+                            <div class="project-feat-item"><i class="bi bi-check-circle-fill"></i> Robust error handling and retry mechanisms</div>
+                            <div class="project-feat-item"><i class="bi bi-check-circle-fill"></i> Comprehensive audit trail and logging system</div>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <span class="project-tech">ASP.NET Core</span>
+                        <span class="project-tech">Web API</span>
+                        <span class="project-tech">SQL Server</span>
+                        <span class="project-tech">Azure Service Bus</span>
+                    </div>
+                </div>
+
+                <div class="project-card reveal reveal-delay-2">
+                    <div class="project-header">
+                        <div class="project-num">03 / Data & Reporting</div>
+                        <div class="project-icon"><i class="bi bi-bar-chart-line"></i></div>
+                        <div class="project-title">Reconciliation Reporting System</div>
+                        <div class="project-subtitle">Enterprise Data Platform</div>
+                    </div>
+                    <div class="project-body">
+                        <p class="project-desc">
+                            High-performance reconciliation engine processing large volumes of insurance transactions, generating audit-ready financial reports with real-time discrepancy detection.
+                        </p>
+                        <div class="project-feat">
+                            <div class="project-feat-item"><i class="bi bi-check-circle-fill"></i> Batch processing of 100K+ daily transactions</div>
+                            <div class="project-feat-item"><i class="bi bi-check-circle-fill"></i> Automated discrepancy detection and alerting</div>
+                            <div class="project-feat-item"><i class="bi bi-check-circle-fill"></i> Scheduled reporting with Excel and PDF exports</div>
+                            <div class="project-feat-item"><i class="bi bi-check-circle-fill"></i> Role-based dashboard with drill-down analytics</div>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <span class="project-tech">ASP.NET Core</span>
+                        <span class="project-tech">SQL Server</span>
+                        <span class="project-tech">SSRS</span>
+                        <span class="project-tech">Azure SQL</span>
+                    </div>
+                </div>
+
+                <div class="project-card reveal">
+                    <div class="project-header">
+                        <div class="project-num">04 / Platform Engineering</div>
+                        <div class="project-icon"><i class="bi bi-diagram-3"></i></div>
+                        <div class="project-title">Enterprise API Development</div>
+                        <div class="project-subtitle">Core API Infrastructure</div>
+                    </div>
+                    <div class="project-body">
+                        <p class="project-desc">
+                            Centralized enterprise API gateway and microservices backbone enabling multiple insurance products and internal systems to communicate reliably at scale.
+                        </p>
+                        <div class="project-feat">
+                            <div class="project-feat-item"><i class="bi bi-check-circle-fill"></i> Modular microservices architecture design</div>
+                            <div class="project-feat-item"><i class="bi bi-check-circle-fill"></i> JWT-based authentication and authorization</div>
+                            <div class="project-feat-item"><i class="bi bi-check-circle-fill"></i> Swagger/OpenAPI documentation suite</div>
+                            <div class="project-feat-item"><i class="bi bi-check-circle-fill"></i> Rate limiting, caching, and health monitoring</div>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <span class="project-tech">ASP.NET Core</span>
+                        <span class="project-tech">C#</span>
+                        <span class="project-tech">Azure API Mgmt</span>
+                        <span class="project-tech">Redis</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== CONTACT ====== -->
+    <section id="contact" class="section-pad">
+        <div class="container">
+            <div class="text-center mb-5 reveal">
+                <div class="section-label justify-content-center">Let's Talk</div>
+                <h2 class="section-title">Get In <span>Touch</span></h2>
+            </div>
+            <div class="contact-grid">
+                <div class="reveal">
+                    <h3>Open to new opportunities</h3>
+                    <p>
+                        Whether you're looking for a senior .NET developer, exploring collaboration on enterprise solutions, or have a challenging insurance technology problem — I'd love to hear from you.
+                    </p>
+                    <div class="contact-links">
+                        <a href="mailto:jadhavsudhir0200@gmail.com" class="contact-link">
+                            <div class="contact-link-icon"><i class="bi bi-envelope"></i></div>
+                            <div>
+                                <div style="font-size:0.78rem; color:var(--text-dim); font-family:var(--font-mono); letter-spacing:0.08em; text-transform:uppercase;">Email</div>
+                                <div>jadhavsudhir0200@gmail.com</div>
+                            </div>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" class="contact-link">
+                            <div class="contact-link-icon"><i class="bi bi-linkedin"></i></div>
+                            <div>
+                                <div style="font-size:0.78rem; color:var(--text-dim); font-family:var(--font-mono); letter-spacing:0.08em; text-transform:uppercase;">LinkedIn</div>
+                                <div>linkedin.com/in/sudhirjadhav</div>
+                            </div>
+                        </a>
+                        <a href="https://github.com" target="_blank" class="contact-link">
+                            <div class="contact-link-icon"><i class="bi bi-github"></i></div>
+                            <div>
+                                <div style="font-size:0.78rem; color:var(--text-dim); font-family:var(--font-mono); letter-spacing:0.08em; text-transform:uppercase;">GitHub</div>
+                                <div>github.com/sudhirjadhav</div>
+                            </div>
+                        </a>
+                        <a href="resume.pdf" download class="contact-link">
+                            <div class="contact-link-icon"><i class="bi bi-file-earmark-person"></i></div>
+                            <div>
+                                <div style="font-size:0.78rem; color:var(--text-dim); font-family:var(--font-mono); letter-spacing:0.08em; text-transform:uppercase;">Resume</div>
+                                <div>Download CV / Resume</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="reveal reveal-delay-2">
+                    <form class="contact-form" id="contact-form" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="cf-name">Full Name</label>
+                                <input type="text" id="cf-name" class="form-control-custom" placeholder="John Doe" required />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="cf-email">Email Address</label>
+                                <input type="email" id="cf-email" class="form-control-custom" placeholder="john@company.com" required />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="cf-subject">Subject</label>
+                            <input type="text" id="cf-subject" class="form-control-custom" placeholder="Project Opportunity / Collaboration" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="cf-message">Message</label>
+                            <textarea id="cf-message" class="form-control-custom" rows="5" placeholder="Tell me about your project or opportunity..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-send">
+                            <i class="bi bi-send"></i> Send Message
+                        </button>
+                        <div class="form-success" id="form-success">
+                            <i class="bi bi-check-circle me-2"></i>Message sent successfully! I'll get back to you soon.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== FOOTER ====== -->
+    <footer>
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-brand">SJ<span>.</span></div>
+                <div class="footer-copy">© 2024 Sudhir Jadhav · Built with precision &amp; passion</div>
+                <div class="footer-socials">
+                    <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    <a href="https://github.com" target="_blank" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                    <a href="mailto:sudhir.jadhav@email.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <a href="#hero" id="back-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></a>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // =========================================
+        //  CANVAS PARTICLE BACKGROUND
+        // =========================================
+        (function () {
+            const canvas = document.getElementById('bg-canvas');
+            const ctx = canvas.getContext('2d');
+            let W, H, particles = [], lines = [];
+            const PARTICLE_COUNT = 60;
+            const MAX_DIST = 140;
+            const ACCENT = [0, 212, 180];
+
+            function resize() {
+                W = canvas.width = window.innerWidth;
+                H = canvas.height = window.innerHeight;
+            }
+
+            function Particle() {
+                this.x = Math.random() * W;
+                this.y = Math.random() * H;
+                this.vx = (Math.random() - 0.5) * 0.4;
+                this.vy = (Math.random() - 0.5) * 0.4;
+                this.r = Math.random() * 1.5 + 0.5;
+                this.alpha = Math.random() * 0.4 + 0.1;
+            }
+
+            function init() {
+                particles = [];
+                for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(new Particle());
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, W, H);
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0 || p.x > W) p.vx *= -1;
+                    if (p.y < 0 || p.y > H) p.vy *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(${ACCENT[0]},${ACCENT[1]},${ACCENT[2]},${p.alpha})`;
+                    ctx.fill();
+
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const q = particles[j];
+                        const dx = p.x - q.x, dy = p.y - q.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < MAX_DIST) {
+                            const opacity = (1 - dist / MAX_DIST) * 0.08;
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(q.x, q.y);
+                            ctx.strokeStyle = `rgba(${ACCENT[0]},${ACCENT[1]},${ACCENT[2]},${opacity})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(draw);
+            }
+
+            resize();
+            init();
+            draw();
+            window.addEventListener('resize', () => { resize(); init(); });
+        })();
+
+        // =========================================
+        //  CUSTOM CURSOR
+        // =========================================
+        const dot = document.getElementById('cursor-dot');
+        const ring = document.getElementById('cursor-ring');
+        let mx = 0, my = 0, rx = 0, ry = 0;
+
+        document.addEventListener('mousemove', e => {
+            mx = e.clientX; my = e.clientY;
+            dot.style.left = mx + 'px';
+            dot.style.top = my + 'px';
+        });
+
+        function animateRing() {
+            rx += (mx - rx) * 0.12;
+            ry += (my - ry) * 0.12;
+            ring.style.left = rx + 'px';
+            ring.style.top = ry + 'px';
+            requestAnimationFrame(animateRing);
+        }
+        animateRing();
+
+        document.querySelectorAll('a, button, .skill-card, .project-card').forEach(el => {
+            el.addEventListener('mouseenter', () => ring.classList.add('hovered'));
+            el.addEventListener('mouseleave', () => ring.classList.remove('hovered'));
+        });
+
+        // =========================================
+        //  NAVBAR SCROLL
+        // =========================================
+        const navbar = document.getElementById('navbar');
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const sections = document.querySelectorAll('section[id]');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) navbar.classList.add('scrolled');
+            else navbar.classList.remove('scrolled');
+
+            // Active nav link
+            let current = '';
+            sections.forEach(s => {
+                if (window.scrollY >= s.offsetTop - 120) current = s.id;
+            });
+            navLinks.forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+            });
+
+            // Back to top
+            const bt = document.getElementById('back-top');
+            if (window.scrollY > 400) bt.classList.add('visible');
+            else bt.classList.remove('visible');
+        });
+
+        // =========================================
+        //  MOBILE MENU
+        // =========================================
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('open');
+            mobileMenu.classList.toggle('open');
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('open');
+                mobileMenu.classList.remove('open');
+            });
+        });
+
+        // =========================================
+        //  REVEAL ON SCROLL (Intersection Observer)
+        // =========================================
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Animate skill bars
+                    entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+                        bar.style.width = bar.dataset.width + '%';
+                    });
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal, .timeline-item').forEach(el => revealObserver.observe(el));
+
+        // Also observe skill cards for bar animation
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+                        setTimeout(() => { bar.style.width = bar.dataset.width + '%'; }, 200);
+                    });
+                }
+            });
+        }, { threshold: 0.2 });
+        document.querySelectorAll('#skills').forEach(el => skillObserver.observe(el));
+
+        // =========================================
+        //  TYPING EFFECT IN HERO TITLE
+        // =========================================
+        const titles = ['.NET Developer', 'Enterprise Architect', 'API Specialist', 'Azure Developer'];
+        let tIdx = 0, cIdx = 0, deleting = false;
+        const titleEl = document.querySelector('.hero-title');
+        const baseText = '';
+
+        function typeEffect() {
+            const current = titles[tIdx];
+            if (!deleting) {
+                titleEl.textContent = current.slice(0, cIdx + 1) + ' |';
+                cIdx++;
+                if (cIdx === current.length) {
+                    deleting = true;
+                    setTimeout(typeEffect, 2000);
+                    return;
+                }
+            } else {
+                titleEl.textContent = current.slice(0, cIdx - 1) + ' |';
+                cIdx--;
+                if (cIdx === 0) {
+                    deleting = false;
+                    tIdx = (tIdx + 1) % titles.length;
+                }
+            }
+            setTimeout(typeEffect, deleting ? 60 : 100);
+        }
+        setTimeout(typeEffect, 1200);
+
+        // =========================================
+        //  CONTACT FORM
+        // =========================================
+        document.getElementById('contact-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const btn = this.querySelector('.btn-send');
+            btn.innerHTML = '<i class="bi bi-hourglass-split"></i> Sending...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.style.display = 'none';
+                document.getElementById('form-success').style.display = 'block';
+                this.reset();
+            }, 1800);
+        });
+
+        // =========================================
+        //  COUNTER ANIMATION
+        // =========================================
+        function animateCounter(el, target) {
+            let current = 0;
+            const step = target / 40;
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= target) { current = target; clearInterval(timer); }
+                el.textContent = Math.floor(current) + (el.dataset.suffix || '');
+            }, 40);
+        }
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.querySelectorAll('.fact-num').forEach(el => {
+                        const target = parseInt(el.textContent);
+                        const suffix = el.textContent.replace(/[0-9]/g, '');
+                        el.dataset.suffix = suffix;
+                        animateCounter(el, target);
+                    });
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+        document.querySelectorAll('.about-facts').forEach(el => counterObserver.observe(el));
+
+        // =========================================
+        //  HERO PARALLAX
+        // =========================================
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 20;
+            const y = (e.clientY / window.innerHeight - 0.5) * 20;
+            const avatar = document.querySelector('.avatar-placeholder');
+            if (avatar) {
+                avatar.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
